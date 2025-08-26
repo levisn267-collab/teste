@@ -1,0 +1,88 @@
+```markdown
+## Implementation Plan for Cash Flow Analysis Feature
+
+### Files to be Created/Modified
+- **/src/app/fechamento-caixa/page.tsx** (New Page)
+- **/src/components/ExpenseList.tsx** (New Component)
+- **/src/lib/utils.ts** (Utility functions update)
+- **/src/app/globals.css** (Optional CSS adjustments)
+- **README.md** (Optional update for documentation)
+
+### Detailed Steps
+
+#### 1. Create New Page: /src/app/fechamento-caixa/page.tsx
+- **Imports & Setup:**
+  - Import React, useState, and any necessary hooks.
+  - Import UI components (Input, Button, Table, Label) from `/src/components/ui`.
+  - Import the newly created ExpenseList component.
+  - Import the `formatCurrency` function from `/src/lib/utils`.
+
+- **User Input Form:**
+  - Create input fields for:
+    - Data (with HTML5 date input)
+    - Dinheiro, Pix, Maquininha, Outros (numeric inputs)
+  - Integrate the ExpenseList component to allow dynamic addition of expense items (each with description and value).
+  - Include a "Calcular" button which triggers the calculation logic.
+  - Implement validations to ensure numeric inputs and a valid date; display inline error messages if a field is invalid.
+
+- **Calculation Logic:**
+  - Compute total entradas by summing the values of Dinheiro, Pix, Maquininha, and Outros.
+  - Compute total despesas by summing all expense item amounts.
+  - Calculate saldo final as: total entradas – total despesas.
+  - For each payment type, if total entradas > 0, calculate its percentual = (value / total entradas) * 100.
+  - Wrap calculations in try/catch blocks to handle possible errors (e.g. invalid conversion results).
+
+- **Rendering Results:**
+  - Render a modern, clean table (using the pre-existing Table component) with rows for each payment method, their amounts, and corresponding percentages.
+  - Display totals (entradas, despesas, saldo final) prominently.
+  - Show a bullet-point summary including:
+    - Total de vendas do dia
+    - Percentual de cada forma de pagamento
+    - Saldo líquido (mostrando lucro ou prejuízo)
+    - Simple insights (e.g., “Considere reduzir despesas fixas se o saldo líquido estiver baixo”)
+  - Use clear typography, proper spacing, and a card-like layout to maintain a modern aesthetic.
+
+#### 2. Create New Component: /src/components/ExpenseList.tsx
+- **Component Functionality:**
+  - Manage an array of expense items, where each item contains a description and a numeric value.
+  - Render a set of input fields for each expense, and allow users to add or remove expense rows via an "Adicionar despesa" button.
+  - Validate that each expense value is a valid number and show an error message if not.
+  - Communicate the updated list of expenses back to the parent page via props or callbacks.
+
+#### 3. Update Utilities in /src/lib/utils.ts
+- **Currency Formatting:**
+  - Add a helper function `formatCurrency(amount: number): string` that returns a string formatted in Brazilian Real using `toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })`.
+- **Optional Number Formatting:**
+  - (Optionally) include a utility for formatting percentages (e.g., rounding to two decimals).
+
+#### 4. CSS and UI/UX Considerations in /src/app/globals.css
+- Ensure that form elements, tables, and summary sections have:
+  - Consistent margins, padding, and font sizes.
+  - A modern and clean design without external images or icon libraries.
+  - Responsive layout adjustments for various screen sizes.
+
+#### 5. Error Handling & Best Practices
+- Validate each numeric input using appropriate parsing (e.g., `parseFloat`).
+- Handle division by zero cases when computing percentuais.
+- Use try/catch around calculation logic to capture and display errors to the user.
+- Maintain a clean separation between UI components and business logic through proper component design.
+
+#### 6. Integration & Testing
+- Make the new `/fechamento-caixa` route accessible from the project.
+- Test using sample data (e.g., Date: "25/08/2025", Dinheiro: 252, Pix: 45.5, Maquininha: 585.72, Expenses: 200 and 50).
+- Validate that the table displays correct totals, percentuais, and insights.
+- Verify responsive behavior and error notifications in case of invalid inputs.
+
+#### 7. Documentation
+- Update README.md (if applicable) to document the new cash flow analysis page and its usage.
+- Comment critical sections in both the page and the ExpenseList component for clarity.
+
+## Summary
+- A new Next.js page (**/fechamento-caixa/page.tsx**) will be created to input and analyze daily cash flow.
+- The page will include a clean form for payment methods and a dynamic expense list using the new **ExpenseList.tsx**.
+- Utility functions in **/src/lib/utils.ts** will format currency and percentages.
+- The UI will be modern with clear typography, spacing, and error handling.
+- Calculations include total entradas, total despesas, saldo final, and payment percentages.
+- Inline summaries and accountant-style insights will be displayed.
+- Error validations and try/catch blocks ensure robust data handling.
+- The new feature will be fully integrated within the existing Next.js and UI components structure.
